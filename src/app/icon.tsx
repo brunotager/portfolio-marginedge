@@ -25,7 +25,8 @@ export default function Icon() {
         }}
       >
         <img
-          src={arrayBuffer as any}
+          src={arrayBuffer as unknown as string}
+          alt=""
           style={{ 
             width: '100%', 
             height: '100%', 

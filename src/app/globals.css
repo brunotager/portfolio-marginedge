@@ -12,6 +12,7 @@
   --color-brand-bg: #F7F6F3;
   --color-brand-text: #1A1A1A;
   --color-brand-accent: #C69A3C;
+  --color-brand-accent-dark: #826526;
   --color-border-light: #E8E6E1;
   --color-border-dark: #E2DFD8;
   --color-border-nav: #EAE8E3;
@@ -53,8 +54,24 @@
     }
   }
 
-  /* Disable outline on strong elements */
+  /* Accessible keyboard focus indicator (5.06:1 contrast on #F7F6F3) */
   *:focus-visible {
-    @apply outline-brand-accent;
+    outline: 2px solid var(--color-brand-accent-dark);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

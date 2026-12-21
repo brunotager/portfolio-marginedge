@@ -67,6 +67,13 @@ English (Bi-lingual), French (Bi-lingual), Spanish (Conversational), Arabic (Con
 
 ## Case Studies
 
+### Comet Ping Pong: Operational UX
+*Improve restaurant operations to drive revenue*
+
+Rebuilt a high-volume DC restaurant and concert venue's POS, KDS, and online ordering operations across dine-in, takeout/delivery, private events, and late-night concerts. Generated $554K+ in commission-free direct online sales over 27 months, automated 90.6% of off-premise revenue directly to the kitchen, cut manual host order entry by 32.7%, and increased front-of-house staff tip rates on direct online orders by 42.1% compared to DoorDash.
+
+**URL:** https://portfolio-brunotager.vercel.app/portfolio/comet-ping-pong
+
 ### Codiris: Systems Architecture
 *Restoring the Product Development Lifecycle*
 

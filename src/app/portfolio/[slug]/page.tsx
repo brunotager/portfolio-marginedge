@@ -1,10 +1,100 @@
-import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { VisualBlock } from "@/components/ui/VisualBlock";
+import { CometRevenueChart } from "@/components/ui/CometRevenueChart";
+
+interface CaseStudyData {
+  name: string;
+  subhead: string;
+  subtitle?: string;
+  decisionsBeforeIteration?: boolean;
+  contained_visuals?: string[];
+  non_looping_visuals?: string[];
+  visual_problem?: string | string[];
+  alt_problem?: string | string[];
+  visual_problem_bottom?: string | string[];
+  alt_problem_bottom?: string | string[];
+  visual_iteration_title?: string | string[];
+  alt_iteration_title?: string | string[];
+  visual_iteration?: string | string[];
+  alt_iteration?: string | string[];
+  visual_shift?: string | string[];
+  alt_shift?: string | string[];
+  visual_decisions_title?: string | string[];
+  alt_decisions_title?: string | string[];
+  visual_decisions_bottom?: string | string[];
+  alt_decisions_bottom?: string | string[];
+  visual_outcome?: string | string[];
+  alt_outcome?: string | string[];
+  custom_outcome_visual?: ReactNode;
+  problem: {
+    paragraphs?: ReactNode[];
+    list?: ReactNode[];
+    conclusion?: ReactNode[];
+  };
+  context: {
+    items?: { label: string; value: ReactNode }[];
+    constraintsPrompt?: ReactNode;
+    constraints?: string[];
+  };
+  insight: {
+    prompt?: ReactNode;
+    list?: string[];
+    conclusion?: ReactNode[];
+  };
+  bet: {
+    paragraphs?: ReactNode[];
+    list?: string[];
+  };
+  iteration: {
+    paragraphs?: ReactNode[];
+    visual_inline?: string | string[];
+    alt_inline?: string | string[];
+    prompt?: ReactNode;
+    list?: ReactNode[];
+    conclusion?: ReactNode[];
+    secondWave?: {
+      prompt?: ReactNode;
+      list?: ReactNode[];
+      conclusion?: ReactNode[];
+    };
+  };
+  shift?: {
+    paragraphs?: ReactNode[];
+    list?: ReactNode[];
+  };
+  decisionsIntro?: string;
+  decisions?: { feature: string; rationale: string }[];
+  decisionsConclusion?: string;
+  outcome: {
+    metrics?: { value: string; label: string }[];
+    intro?: string;
+    fullWidthDetails?: ReactNode[];
+    methodologyNote?: string;
+    improvedLabel?: string;
+    improved?: ReactNode[];
+    challengingLabel?: string;
+    challenging?: ReactNode[];
+    nextStepsLabel?: string;
+    nextStepsIntro?: string;
+    nextSteps?: ReactNode[];
+  };
+  perspectiveTitle?: string;
+  perspective: {
+    paragraphs?: string[];
+    list?: string[];
+    conclusion?: string[];
+  };
+}
 
 const CASE_STUDY_META: Record<string, { title: string; description: string }> = {
+  "comet-ping-pong": {
+    title: "Comet Ping Pong: Operational UX | Bruno Tager",
+    description:
+      "How I rebuilt a high-volume restaurant's POS, KDS, and online ordering operations to drive $554K+ in commission-free direct online sales and automate 90.6% of off-premise revenue.",
+  },
   codiris: {
     title: "Codiris: Systems Architecture | Bruno Tager",
     description:
@@ -52,13 +142,169 @@ export async function generateMetadata({
   };
 }
 
-const CASE_STUDIES: Record<string, any> = {
+const CASE_STUDIES: Record<string, CaseStudyData> = {
+  "comet-ping-pong": {
+    name: "Comet Ping Pong",
+    subhead: "Operational UX",
+    subtitle: "Improve restaurant operations to drive revenue",
+    decisionsBeforeIteration: true,
+    non_looping_visuals: ["visual_problem"],
+    visual_problem: "/images/comet-visual-1.mp4",
+    alt_problem: "Animated scene of a chaotic Friday-night pizzeria rush with servers crowded around a fixed POS terminal, a host tangled in phone cords reaching for a tablet, and paper tickets flying in front of a pizza oven",
+    custom_outcome_visual: <CometRevenueChart className="mb-10" />,
+    problem: {
+      paragraphs: [
+        "High-volume restaurants break down at 7:30 PM on Friday when the dining room is full, a show is being set up in the back room, and online orders all hit at once.",
+        "On paper, Comet Ping Pong wanted to switch from Square to Toast for lower credit card processing rates. The easy move was to copy the existing menu over, plug in new hardware, and walk away.",
+        "But working shifts alongside the staff showed that card fees were the smallest part of the problem. During peak service, the existing setup was wasting opportunities for the restaurant to make more money:"
+      ],
+      list: [
+        "Six stationary Square terminals forced servers and bartenders to wait behind each other to run credit cards and close out checks, slowing table turns and bar sales",
+        "Online orders came through a separate DoorDash tablet with no POS integration, forcing hosts to enter every ticket by hand and causing order errors",
+        "Hosts spent peak hours answering takeout phones and punching in orders instead of greeting and seating guests",
+        "Clunky menu modifiers, manual coursing, and messy late-night show tip splits slowed servers down and cost managers hours fixing numbers at close",
+        "Marketing, gift cards, and online orders ran on disconnected tools, adding overhead while sending takeout guests straight to high-commission third-party apps"
+      ],
+      conclusion: [
+        "Switching processors alone would have left every one of those problems unresolved. I pitched the owner on using the move to rethink and optimize how the restaurant ran from the front-of-house to the back office."
+      ]
+    },
+    context: {
+      items: [
+        { label: "Role", value: "Principal Design Consultant" },
+        { label: "Context", value: "Restaurant Operations" },
+        { label: "Platform", value: "POS, KDS & Online Ordering" },
+        { label: "Key Focus", value: "Operational UX & Automation" }
+      ],
+      constraintsPrompt: "Over six weeks in Fall 2024, I worked directly with the owner, general manager, service managers, executive chef, and 60+ staff to design and roll out the new setup, then stayed on for an additional week to refine it. My pitch to the owner was simple: make more money and improve the guest experience.",
+      constraints: [
+        "Grow revenue by speeding up floor service and moving takeout off high-commission third-party apps",
+        "Save guests money through direct, commission-free online ordering",
+        "Support four experiences in one setup: dine-in pizzeria, high-volume takeout and delivery, private events, and late-night concerts",
+        "Train 60+ staff across every tech comfort level",
+        "Launch without interrupting service"
+      ]
+    },
+    insight: {
+      prompt: "Every project starts the same way for me: get direct input from the people doing the work to feel the friction firsthand. When I worked shifts with managers, hosts, and bartenders, nobody asked for more POS features. One host summed up a typical Friday night:",
+      list: [
+        "\"I have a line at the door, the phone won't stop ringing, and I'm still punching in DoorDash tickets by hand.\""
+      ],
+      conclusion: [
+        "Across the floor, similar friction showed up in every role. Manual order entry burned out the hosts, fixed terminals bottlenecked servers and bartenders, and messy shift rules left managers reconciling close-of-day reports by hand."
+      ]
+    },
+    bet: {
+      paragraphs: [
+        <span key="comet-bet" className="text-brand-text/80 font-normal">My bet was to design and implement an all-in-one solution that solved each role&apos;s friction: lower credit card rates (owner), automated off-premise orders straight to the kitchen (hosts), tableside ordering and payment (servers), and simple kitchen pacing controls when volume spikes (managers).</span>
+      ],
+      list: []
+    },
+    decisionsIntro: "Each of these decisions removed friction mid-rush without adding extra steps for staff or guests.",
+    decisions: [
+      {
+        feature: "Direct online ordering over third-party dependency",
+        rationale: "I designed a commission-free online ordering flow from the ground up, organizing categories, pizza customization, and add-ons so ordering direct felt faster and cheaper than opening DoorDash."
+      },
+      {
+        feature: "Two-tap menu architecture over cluttered screens",
+        rationale: "I rebuilt the menu with conditional modifiers and smart defaults. Specialty pizzas and draft beers (defaulting to pints with half-pint and pitcher modifiers) dropped to two taps, and coursing gave servers cleaner control over guest pacing."
+      },
+      {
+        feature: "Unified order routing over separate tablets",
+        rationale: "I integrated DoorDash and direct online ordering straight into Toast so the team could retire the standalone DoorDash tablet, paired with one-tap host controls to pause or delay incoming orders when the kitchen fell behind."
+      },
+      {
+        feature: "Role-based shift codes over end-of-night fixes",
+        rationale: "I created dedicated job codes (To Go, AM/PM Shifts, and Show Bartender) so transitions between dinner service and late-night concerts reconciled cleanly across tip pools and close-of-day reports."
+      },
+      {
+        feature: "Tableside handhelds and shift guides over vendor manuals",
+        rationale: "I added five Toast Go handhelds alongside the six fixed stations so servers could take orders and leave payment at the table, backed by short, role-specific shift guides built strictly for high-pressure moments."
+      }
+    ],
+    iteration: {
+      paragraphs: [
+        "Before going live for guests, I ran shift simulations with managers, servers, and bartenders using real order scenarios like split checks, coursing, pitchers, and custom pies.",
+        "I believe building a system is only the start. You have to put it in front of the people using it, try to break it together, and rebuild what fails."
+      ],
+      visual_inline: "/images/comet-visual-2.jpg",
+      alt_inline: "Restaurant managers, servers, and bartenders gathered around a dining table before service testing handheld POS terminals, shift guides, and sample receipts during a pre-launch simulation",
+      prompt: "Those sessions caught three problems before launch:",
+      list: [
+        "Servers accidentally opened duplicate checks on the same table, leading to double-fired pizzas and voids",
+        "Specialty pizza modifiers still created unnecessary taps that slowed down servers and the kitchen",
+        "Bartenders moving from dinner shifts to late-night concerts had no clean way to separate tips without clocking off the floor"
+      ],
+      conclusion: [
+        "I fixed all three before go-live."
+      ],
+      secondWave: {
+        prompt: "Even after covering every edge case we could think of, the first Friday night exposed two more gaps:",
+        list: [
+          "Kitchen staff struggled to read the new thermal paper tickets, leading to missed modifiers and slower ticket times",
+          "Hosts had to walk away from the door to manage online orders and delays, leaving guests waiting at the door"
+        ],
+        conclusion: [
+          "By Monday morning, I was back on the floor fixing both. Rather than jumping straight to expensive hardware, I ruled out low-cost printer and ticket-formatting fixes first before making the business case to install Kitchen Display System (KDS) screens. At the front door, I gave hosts a dedicated handheld so they could manage online orders and delays from anywhere."
+        ]
+      }
+    },
+    outcome: {
+      metrics: [
+        {
+          value: "$554K+",
+          label: "Commission-free direct online sales (Oct 2024 to Dec 2026)"
+        },
+        {
+          value: "90.6%",
+          label: "Off-premise revenue automated straight to the kitchen"
+        },
+        {
+          value: "+42.1%",
+          label: "Higher FOH tip rate on direct orders vs. DoorDash (27/27 months)"
+        }
+      ],
+      intro: "Comet moved to Toast without interrupting service and retired the separate DoorDash tablet by the end of the six-week rollout. Two years after handoff, I audited live Toast data to see how the changes held up over time.",
+      fullWidthDetails: [
+        <><strong className="font-semibold text-brand-text">$554K+ in commission-free direct online sales since launch.</strong> Built from zero, direct online ordering generated $554,831 from October 2024 through December 2026 and grew +30.9% between 2024 and 2026 (rising from 32.3% to 44.3% of off-premise revenue). That growth outpaced a 14.6% drop in DoorDash sales, helped lift total settled payment volume +6.0%, and brought in higher average checks ($53.83 vs. $44.08 on DoorDash), offsetting upfront hardware costs through saved commissions.</>,
+        <><strong className="font-semibold text-brand-text">90.6% of off-premise revenue now runs through automated channels.</strong> Moving from 0% automated on Square to 83.9% at launch and 90.6% in 2026 eliminated manual DoorDash entry and cut order errors.</>,
+        <><strong className="font-semibold text-brand-text">Manual host orders dropped 32.7% after launch.</strong> On top of eliminating DoorDash entry at go-live, host-entered takeout volume fell another third between 2024 and 2026 (down 44.4% in host-entered sales), keeping hosts at the door with guests.</>,
+        <><strong className="font-semibold text-brand-text">Front-of-house staff earned 42.1% higher tips on direct online orders.</strong> Direct ordering averaged 9.37% in staff tips across 27 straight months compared to 6.59% on DoorDash Takeout, beating DoorDash every single month.</>,
+        <><strong className="font-semibold text-brand-text">The kitchen absorbed 8.1% more peak weekend volume after the KDS rollout.</strong> Between 2025 and 2026, Friday and Saturday peak orders grew while average fulfillment time stayed essentially flat at +22 seconds.</>
+      ],
+      methodologyNote: "Year-over-year percentages compare the same 45-day peak window (Nov 1 to Dec 15 in 2024, 2025, and 2026); cumulative sales and tip consistency cover all 27 months from Oct 2024 through Dec 2026.",
+      challengingLabel: "What remained challenging",
+      challenging: [
+        "Keeping the menu clean required ongoing discipline from managers to add new items with photos, descriptions, and accurate modifiers",
+        "Two years after my engagement ended, the data reflected that operational drift: void rates stayed flat through year one (1.54% to 1.61%) but climbed to 3.90% in year two as staff turned over and ad-hoc menu edits built up without ongoing oversight"
+      ],
+      nextStepsLabel: "What I'd Do Next",
+      nextStepsIntro: "Good automation starts with clean operational data. Two years after handoff, the remaining gaps are repetitive tasks an AI assistant could handle in the background while keeping managers in control:",
+      nextSteps: [
+        <><strong className="font-semibold text-brand-text">Automated menu and void checks with one-tap approval:</strong> Instead of waiting for void rates to hit 3.90% after staff turnover, an AI assistant could catch void spikes, unmapped modifiers, and new items missing photos or descriptions, draft the fix, and send managers a simple alert to approve or dismiss before service starts.</>,
+        <><strong className="font-semibold text-brand-text">AI-assisted kitchen pacing with operator override:</strong> Connect live KDS ticket load and historical Friday patterns to predict oven bottlenecks early. Let the system automatically extend online quote times by 5 to 10 minutes once tickets cross a set threshold, while showing the host what changed and letting them override it in one tap.</>,
+        <><strong className="font-semibold text-brand-text">Background close-of-day reconciliation across tools:</strong> Use POS sales and shift job codes to run tip pools, prep forecasts, and payroll exports automatically after close, only interrupting a manager when a shift anomaly or missing clock-out needs a human call.</>
+      ]
+    },
+    perspectiveTitle: "How Designing Comet's Operations Shaped My Perspective",
+    perspective: {
+      paragraphs: [
+        "After eight years as a restaurant manager and GM, I already knew how chaotic a packed Friday night feels. Stepping back to look at those operations from the outside was liberating: my job was no longer to absorb the friction on the floor, it was to fix the system for the team. When you remove repetitive work and give people clear control, the staff wins. When the staff wins, the guests and the business win too."
+      ],
+      list: []
+    }
+  },
   "codiris": {
     name: "Codiris",
     visual_problem: "/images/codiris-visual-1.jpg",
+    alt_problem: "Editorial illustration of an overwhelmed software team surrounded by tangled cables, flying sticky notes, and critical test-failure alerts",
     visual_iteration: "/images/codiris-visual-2.gif",
+    alt_iteration: "Animated comparison showing Codiris transforming from a rigid vertical sidebar of sequential phases into a flexible workspace",
     visual_decisions_bottom: "/images/codiris-visual-3.mp4",
+    alt_decisions_bottom: "Screen recording of the Codiris workspace showing persistent AI chat reasoning alongside active planning tabs",
     visual_outcome: "/images/codiris-visual-4.mp4",
+    alt_outcome: "Before-and-after screen recording comparing v1 linear sidebar phase switching with v2 instant horizontal tab switching in Codiris",
     subhead: "Systems Architecture",
     subtitle: "Restoring the Product Development Lifecycle",
     problem: {
@@ -108,7 +354,7 @@ const CASE_STUDIES: Record<string, any> = {
     bet: {
       paragraphs: [
         "The solution isn't another tool. It's an integrated Product Development Environment (PDE).",
-        <span className="text-brand-text/80 font-normal">The team and I bet that by maintaining context through the iteration process, we could eliminate the friction between development phases and prevent expensive hallucinations.</span>
+        <span key="bet-span" className="text-brand-text/80 font-normal">The team and I bet that by maintaining context through the iteration process, we could eliminate the friction between development phases and prevent expensive hallucinations.</span>
       ]
     },
     iteration: {
@@ -183,10 +429,21 @@ const CASE_STUDIES: Record<string, any> = {
   "fit-and-fun": {
     name: "Fit & Fun",
     visual_problem: "/images/fit-and-fun-visual-1.png",
+    alt_problem: "Humorous illustration of an out-of-shape Statue of Liberty overlooking New York Harbor, symbolizing the challenge of staying active in adulthood",
     visual_shift: ["/images/fit-and-fun-visual-2-v1.png", "/images/fit-and-fun-visual-2.png"],
+    alt_shift: [
+      "Fit & Fun v1 workout screen showing a static trainer photo with a single 20-minute countdown timer and hidden steps",
+      "Fit & Fun v2 active workout screen showing dual-layer progress rings for total time and current step alongside a persistent upcoming-exercises drawer"
+    ],
     visual_decisions_title: ["/images/fit-and-fun-visual-3-v1.png", "/images/fit-and-fun-visual-3.png"],
+    alt_decisions_title: [
+      "Fit & Fun v1 home screen with a cartoon penguin speech bubble, four bottom navigation tabs, and a Get Started button",
+      "Fit & Fun v2 home screen streamlined around a friendly penguin mascot and a single prominent Start Workout action button"
+    ],
     visual_decisions_bottom: "/images/fit-and-fun-visual-4.gif",
+    alt_decisions_bottom: "Animated Fit & Fun workout completion modal celebrating 15 points, 500 steps, and 35 calories with a Claim Reward action",
     visual_outcome: "/images/fit-and-fun-demo.mp4",
+    alt_outcome: "End-to-end mobile demo of Fit & Fun showing quick time, intensity, and body-part selection leading directly into a guided workout",
     subhead: "Behavioral Design",
     subtitle: "Designing Momentum in the Daily Routine",
     problem: {
@@ -249,7 +506,7 @@ const CASE_STUDIES: Record<string, any> = {
         "I changed my priorities to reflect this:"
       ],
       list: [
-        <><strong className="font-semibold text-brand-text">Clarity over features.</strong> Every element that didn't help a user start was removed.</>,
+        <><strong className="font-semibold text-brand-text">Clarity over features.</strong> Every element that didn&apos;t help a user start was removed.</>,
         <><strong className="font-semibold text-brand-text">State over static screens.</strong> I designed for the fluid transition between rest and effort.</>,
         <><strong className="font-semibold text-brand-text">Feedback tied to effort.</strong> Rewards were linked to the act of doing, not just the final outcome.</>
       ]
@@ -303,9 +560,19 @@ const CASE_STUDIES: Record<string, any> = {
   "cyclebot": {
     name: "CycleBot",
     visual_problem: "/images/cyclebot-visual-1.png",
+    alt_problem: "Overwhelmed shopper standing among rows of bicycles holding up a blank smartphone screen, illustrating online buying hesitation",
     visual_iteration: ["/images/cyclebot-visual-2-v1.png", "/images/cyclebot-visual-2.png"],
+    alt_iteration: [
+      "CycleBot v1 open-ended chat interface asking the shopper free-form questions with an unconstrained text input",
+      "CycleBot v2 guided four-option selection flow letting shoppers tap riding goal and budget ranges with zero typing friction"
+    ],
     visual_decisions_title: ["/images/cyclebot-visual-3-v1.png", "/images/cyclebot-visual-3.png"],
+    alt_decisions_title: [
+      "CycleBot v1 dense product recommendation card showing a single bike photograph and price without comparative reasoning",
+      "CycleBot v2 transparent recommendation list presenting three top-rated racing bikes with tailored explanations and verified review scores"
+    ],
     visual_outcome: "/images/cyclebot-demo.mp4",
+    alt_outcome: "Mobile walkthrough of CycleBot guiding a shopper from riding preferences through tailored bike recommendations to streamlined guest checkout",
     subhead: "Driving ROI",
     subtitle: "Optimizing the Path to High-Value Purchase",
     problem: {
@@ -421,9 +688,13 @@ const CASE_STUDIES: Record<string, any> = {
   "ccta": {
     name: "CCTA",
     visual_problem: "/images/ccta-visual-1.jpg",
+    alt_problem: "Anxious visitor holding their head in front of a laptop displaying a cluttered mental health website filled with overlapping popups and error messages",
     visual_iteration_title: "/images/ccta-visual-2.jpg",
+    alt_iteration_title: "Redesigned CCTA homepage hero featuring warm stacked-stone sunrise imagery, clear navigation, and a calm Guiding You Through Life's Journey message",
     visual_decisions_title: "/images/ccta-visual-3.jpg",
+    alt_decisions_title: "Redesigned CCTA services section organizing clinical offerings into clean, high-contrast scannable cards",
     visual_decisions_bottom: "/images/ccta-visual-4.jpg",
+    alt_decisions_bottom: "Redesigned CCTA Who We Are section showcasing equal-sized clinician portrait cards in a calm horizontal layout with a Meet Our Team button",
     subhead: "High-Trust UX",
     subtitle: "Scaling Acquisition Through Clinical Trust",
     problem: {
@@ -492,7 +763,7 @@ const CASE_STUDIES: Record<string, any> = {
       list: [
         <><strong className="font-semibold text-brand-text">Guidance over decoration.</strong> Every visual element had to serve a functional purpose in building trust.</>,
         <><strong className="font-semibold text-brand-text">Confidence over cleverness.</strong> I chose clear, direct navigation labels over “creative” headings.</>,
-        <><strong className="font-semibold text-brand-text">Calm over heaviness.</strong> I moved the system toward a light, breathable UI to reduce the user's mental load.</>
+        <><strong className="font-semibold text-brand-text">Calm over heaviness.</strong> I moved the system toward a light, breathable UI to reduce the user&apos;s mental load.</>
       ]
     },
     decisionsIntro: "",
@@ -531,7 +802,7 @@ const CASE_STUDIES: Record<string, any> = {
       challenging: [
         <><strong className="font-semibold text-brand-text">Direct Usability Testing.</strong> Run short usability sessions with prospective clients to refine the flow.</>,
         <><strong className="font-semibold text-brand-text">Conversion Tracking.</strong> Measure homepage-to-contact conversion to identify remaining friction.</>,
-        <><strong className="font-semibold text-brand-text">Agency Handoff.</strong> Coordinate the agency handoff to protect the design's integrity and emotional tone.</>
+        <><strong className="font-semibold text-brand-text">Agency Handoff.</strong> Coordinate the agency handoff to protect the design&apos;s integrity and emotional tone.</>
       ]
     },
     perspectiveTitle: "How CCTA Shaped My Perspective",
@@ -550,12 +821,107 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   
   if (!data) return notFound();
 
+  const hasShift = Boolean(
+    data.shift &&
+      ((data.shift.paragraphs && data.shift.paragraphs.length > 0) ||
+        (data.shift.list && data.shift.list.length > 0) ||
+        data.visual_shift)
+  );
+
+  const iterationBlock = (
+    <>
+      {/* Iteration That Mattered */}
+      <section className="w-full">
+        <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text">Iteration That Mattered</h2>
+        {/* Visual Container: Iteration Title */}
+        <VisualBlock contained={data.contained_visuals?.includes('visual_iteration_title')} src={data.visual_iteration_title} alt={data.alt_iteration_title || `${data.name} iteration intro visual`} className="mb-8" />
+        <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4 mb-6">
+          {data.iteration.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+        {data.iteration.visual_inline && (
+          <VisualBlock src={data.iteration.visual_inline} alt={data.iteration.alt_inline || `${data.name} iteration visual`} className="mb-8" />
+        )}
+        {data.iteration.prompt && (
+           <p className="text-[16px] leading-[24px] text-brand-text/80 mb-4">{data.iteration.prompt}</p>
+        )}
+        {data.iteration.list && data.iteration.list.length > 0 && (
+          <ul className="mb-6 list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
+            {data.iteration.list.map((it, i) => <li key={i}>{it}</li>)}
+          </ul>
+        )}
+        {data.iteration.conclusion && data.iteration.conclusion.length > 0 && (
+          <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
+            {data.iteration.conclusion.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+        )}
+        {data.iteration.secondWave && (
+          <div className="mt-8">
+            {data.iteration.secondWave.prompt && (
+              <p className="text-[16px] leading-[24px] text-brand-text/80 mb-4">{data.iteration.secondWave.prompt}</p>
+            )}
+            {data.iteration.secondWave.list && data.iteration.secondWave.list.length > 0 && (
+              <ul className="mb-6 list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
+                {data.iteration.secondWave.list.map((it, i) => <li key={i}>{it}</li>)}
+              </ul>
+            )}
+            {data.iteration.secondWave.conclusion && data.iteration.secondWave.conclusion.length > 0 && (
+              <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
+                {data.iteration.secondWave.conclusion.map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Visual Container: Iteration */}
+      <VisualBlock contained={data.contained_visuals?.includes('visual_iteration')} src={data.visual_iteration} alt={data.alt_iteration || `${data.name} iteration visual`} />
+    </>
+  );
+
+  const decisionsBlock = (
+    <>
+      {/* Key Design Decisions */}
+      <section className="w-full">
+        <h2 className="mb-10 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text">Key Design Decisions</h2>
+        {/* Visual Container: Decisions Title */}
+        <VisualBlock contained={data.contained_visuals?.includes('visual_decisions_title')} src={data.visual_decisions_title} alt={data.alt_decisions_title || `${data.name} decisions intro visual`} className="mb-10" />
+        {data.decisionsIntro && (
+          <p className="text-[16px] leading-[24px] text-brand-text/80 mb-10">{data.decisionsIntro}</p>
+        )}
+        <div className="grid grid-cols-1 gap-10">
+          {data.decisions?.map((decision: {feature: string, rationale: string}, i: number) => (
+            <div key={i} className="flex gap-6 items-start">
+              <div aria-hidden="true" className="font-bold text-brand-accent-dark shrink-0 text-xl font-mono pt-1">{(i + 1).toString().padStart(2, '0')}</div>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-[20px] font-semibold text-brand-text">{decision.feature}</h3>
+                <p className="text-[16px] leading-[24px] text-brand-text/80">{decision.rationale}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        {data.decisionsConclusion && (
+          <p className="text-[16px] leading-[24px] text-brand-text/80 mt-10 font-medium">
+            {data.decisionsConclusion}
+          </p>
+        )}
+      </section>
+
+      {/* Visual Container: Decisions Bottom */}
+      <VisualBlock contained={data.contained_visuals?.includes('visual_decisions_bottom')} src={data.visual_decisions_bottom} alt={data.alt_decisions_bottom || `${data.name} decisions conclusion visual`} />
+    </>
+  );
+
   return (
-    <main className="flex flex-col items-center px-6 md:px-12 pt-32 pb-24 max-w-[800px] mx-auto w-full">
+    <main id="main-content" className="flex flex-col items-center px-6 md:px-12 pt-32 pb-24 max-w-[800px] mx-auto w-full">
       {/* Hero block */}
       <section className="w-full mb-16 md:mb-24 text-center">
-        <h2 className="text-brand-accent text-[20px] font-semibold tracking-wide uppercase mb-6">{data.name}</h2>
-        <h1 className={data.subtitle ? "mb-4" : "mb-6"}>{data.subhead}</h1>
+        <h1 className={data.subtitle ? "mb-4" : "mb-6"}>
+          <span className="block text-brand-accent-dark text-[20px] leading-[28px] font-semibold tracking-wide uppercase mb-6">
+            {data.name}
+            <span className="sr-only">: </span>
+          </span>
+          {data.subhead}
+        </h1>
         {data.subtitle && <p className="text-[20px] md:text-[24px] font-medium leading-[32px] text-brand-text/70 mb-6 max-w-2xl mx-auto">{data.subtitle}</p>}
       </section>
 
@@ -564,31 +930,40 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         {/* The Problem */}
         <section className="w-full">
-          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text">The Problem</h2>
+          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text">The Problem</h2>
 
           {/* Visual Container: Problem */}
-          <VisualBlock contained={data.contained_visuals?.includes('visual_problem')} src={data.visual_problem} alt={`${data.name} problem visual`} className="mb-8" />
+          <VisualBlock
+            contained={data.contained_visuals?.includes('visual_problem')}
+            loop={!data.non_looping_visuals?.includes('visual_problem')}
+            src={data.visual_problem}
+            alt={data.alt_problem || `${data.name} problem visual`}
+            className="mb-8"
+          />
 
           <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
-            {data.problem.paragraphs?.map((p: any, i: number) => <p key={i}>{p}</p>)}
+            {data.problem.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           {data.problem.list && data.problem.list.length > 0 && (
             <ul className="mt-6 mb-6 list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
-              {data.problem.list.map((it: any, i: number) => <li key={i}>{it}</li>)}
+              {data.problem.list.map((it, i) => <li key={i}>{it}</li>)}
             </ul>
           )}
           <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
-            {data.problem.conclusion?.map((p: any, i: number) => <p key={i}>{p}</p>)}
+            {data.problem.conclusion?.map((p, i) => <p key={i}>{p}</p>)}
           </div>
+          {data.visual_problem_bottom && (
+            <VisualBlock contained={data.contained_visuals?.includes('visual_problem_bottom')} src={data.visual_problem_bottom} alt={data.alt_problem_bottom || `${data.name} problem visual`} className="mt-8" />
+          )}
         </section>
 
         {/* Context Grid */}
         <section className="w-full border-t border-b border-border-light py-6">
-          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text">Context</h2>
+          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text">Context</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-4 w-full lg:grid-cols-4">
-            {data.context.items?.map((item: {label: string, value: any}, i: number) => (
+            {data.context.items?.map((item, i) => (
               <div key={i}>
-                <div className="text-sm font-semibold text-brand-text/50 uppercase tracking-widest mb-2">{item.label}</div>
+                <div className="text-sm font-semibold text-brand-text/65 uppercase tracking-widest mb-2">{item.label}</div>
                 <div className="font-medium text-brand-text">{item.value}</div>
               </div>
             ))}
@@ -607,7 +982,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
         {/* Insight */}
         <section className="w-full">
-          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text">Insight</h2>
+          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text">Insight</h2>
           {data.insight.prompt && (
             <p className="text-[16px] leading-[24px] text-brand-text/80 mb-4">{data.insight.prompt}</p>
           )}
@@ -617,15 +992,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </ul>
           )}
           <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
-            {data.insight.conclusion?.map((p: any, i: number) => <p key={i}>{p}</p>)}
+            {data.insight.conclusion?.map((p, i) => <p key={i}>{p}</p>)}
           </div>
         </section>
 
         {/* The Bet */}
         <section className="w-full bg-brand-accent/5 p-8 md:p-12 rounded-[16px] border border-brand-accent/20">
-          <h3 className="mb-6 text-brand-accent text-xl font-semibold">The Bet</h3>
-          <div className="text-[18px] md:text-[20px] leading-[28px] md:leading-[30px] text-brand-text font-medium flex flex-col gap-4 mb-6">
-            {data.bet.paragraphs?.map((p: any, i: number) => <p key={i}>{p}</p>)}
+          <h2 className="mb-6 text-brand-accent-dark text-xl leading-7 font-semibold">The Bet</h2>
+          <div className={`text-[18px] md:text-[20px] leading-[28px] md:leading-[30px] text-brand-text font-medium flex flex-col gap-4 ${data.bet.list && data.bet.list.length > 0 ? "mb-6" : ""}`}>
+            {data.bet.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           {data.bet.list && data.bet.list.length > 0 && (
             <ul className="list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
@@ -634,108 +1009,130 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
         </section>
 
-        {/* Iteration That Mattered */}
-        <section className="w-full">
-          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text">Iteration That Mattered</h2>
-          {/* Visual Container: Iteration Title */}
-          <VisualBlock contained={data.contained_visuals?.includes('visual_iteration_title')} src={data.visual_iteration_title} alt={`${data.name} iteration intro visual`} className="mb-8" />
-          <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4 mb-6">
-            {data.iteration.paragraphs?.map((p: any, i: number) => <p key={i}>{p}</p>)}
-          </div>
-          {data.iteration.prompt && (
-             <p className="text-[16px] leading-[24px] text-brand-text/80 mb-4">{data.iteration.prompt}</p>
-          )}
-          {data.iteration.list && data.iteration.list.length > 0 && (
-            <ul className="mb-6 list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
-              {data.iteration.list.map((it: any, i: number) => <li key={i}>{it}</li>)}
-            </ul>
-          )}
-          <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
-            {data.iteration.conclusion?.map((p: any, i: number) => <p key={i}>{p}</p>)}
-          </div>
-        </section>
-
-        {/* Visual Container: Iteration */}
-        <VisualBlock contained={data.contained_visuals?.includes('visual_iteration')} src={data.visual_iteration} alt={`${data.name} iteration visual`} />
+        {data.decisionsBeforeIteration ? decisionsBlock : iterationBlock}
 
         {/* The Shift in Thinking */}
-        <section className="w-full mt-4">
-          <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text">The Shift in Thinking</h2>
-          {/* Visual Container: Shift */}
-          <VisualBlock contained={data.contained_visuals?.includes('visual_shift')} src={data.visual_shift} alt={`${data.name} shift visual`} className="mb-8" />
-          <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
-            {data.shift.paragraphs?.map((p: string, i: number) => <p key={i}>{p}</p>)}
-          </div>
-          {data.shift.list && data.shift.list.length > 0 && (
-            <ul className="mt-4 list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
-              {data.shift.list.map((it: string, i: number) => <li key={i}>{it}</li>)}
-            </ul>
-          )}
-        </section>
+        {hasShift && data.shift && (
+          <section className="w-full mt-4">
+            <h2 className="mb-6 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text">The Shift in Thinking</h2>
+            {/* Visual Container: Shift */}
+            <VisualBlock contained={data.contained_visuals?.includes('visual_shift')} src={data.visual_shift} alt={data.alt_shift || `${data.name} shift visual`} className="mb-8" />
+            <div className="text-[16px] leading-[24px] text-brand-text/80 flex flex-col gap-4">
+              {data.shift.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+            {data.shift.list && data.shift.list.length > 0 && (
+              <ul className="mt-4 list-outside list-disc pl-6 space-y-2 text-[16px] leading-[24px] text-brand-text/80">
+                {data.shift.list.map((it, i) => <li key={i}>{it}</li>)}
+              </ul>
+            )}
+          </section>
+        )}
 
-
-
-        {/* Key Design Decisions */}
-        <section className="w-full">
-          <h2 className="mb-10 text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text">Key Design Decisions</h2>
-          {/* Visual Container: Decisions Title */}
-          <VisualBlock contained={data.contained_visuals?.includes('visual_decisions_title')} src={data.visual_decisions_title} alt={`${data.name} decisions intro visual`} className="mb-10" />
-          {data.decisionsIntro && (
-            <p className="text-[16px] leading-[24px] text-brand-text/80 mb-10">{data.decisionsIntro}</p>
-          )}
-          <div className="grid grid-cols-1 gap-10">
-            {data.decisions?.map((decision: {feature: string, rationale: string}, i: number) => (
-              <div key={i} className="flex gap-6 items-start">
-                <div className="font-bold text-brand-accent shrink-0 text-xl font-mono pt-1">{(i + 1).toString().padStart(2, '0')}</div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-[20px] font-semibold text-brand-text">{decision.feature}</h3>
-                  <p className="text-[16px] leading-[24px] text-brand-text/80">{decision.rationale}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          {data.decisionsConclusion && (
-            <p className="text-[16px] leading-[24px] text-brand-text/80 mt-10 font-medium">
-              {data.decisionsConclusion}
-            </p>
-          )}
-        </section>
-
-        {/* Visual Container: Decisions Bottom */}
-        <VisualBlock contained={data.contained_visuals?.includes('visual_decisions_bottom')} src={data.visual_decisions_bottom} alt={`${data.name} decisions conclusion visual`} />
+        {data.decisionsBeforeIteration ? iterationBlock : decisionsBlock}
 
         {/* Outcome */}
         <section className="w-full pt-12">
-           <h2 className="text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal whitespace-nowrap font-semibold text-brand-text mb-6">Outcome</h2>
+           <h2 className="text-[21px] max-[390px]:text-[19px] sm:text-2xl md:text-[32px] tracking-tight sm:tracking-normal font-semibold text-brand-text mb-6">Outcome</h2>
+
+           {data.outcome.metrics && data.outcome.metrics.length > 0 && (
+             <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-8 gap-x-6 w-full border-t border-b border-border-light py-6 mb-8">
+               {data.outcome.metrics.map((m, i) => (
+                 <div key={i}>
+                   <div className="text-[28px] md:text-[32px] leading-[36px] md:leading-[40px] font-semibold text-brand-text mb-2">
+                     {m.value}
+                   </div>
+                   <div className="text-[14px] leading-[20px] text-brand-text/75 font-medium">
+                     {m.label}
+                   </div>
+                 </div>
+               ))}
+             </div>
+           )}
+
            <p className="text-[16px] leading-[24px] text-brand-text/80 mb-6">{data.outcome.intro}</p>
 
+           {data.outcome.fullWidthDetails && data.outcome.fullWidthDetails.length > 0 && (
+             <ul className="space-y-4 mb-6">
+               {data.outcome.fullWidthDetails.map((item, i) => (
+                 <li key={i} className="flex items-start gap-4">
+                   <span aria-hidden="true" className="text-brand-accent-dark mt-1">✓</span>
+                   <span className="text-[16px] leading-[24px] text-brand-text/80">{item}</span>
+                 </li>
+               ))}
+             </ul>
+           )}
+
+           {data.outcome.methodologyNote && (
+             <p className="text-[14px] leading-[22px] text-brand-text/65 mb-8">
+               {data.outcome.methodologyNote}
+             </p>
+           )}
+
            {/* Visual Container: Outcome */}
-           <VisualBlock contained={data.contained_visuals?.includes('visual_outcome')} src={data.visual_outcome} alt={`${data.name} outcome visual`} className="mb-10" />
+           {data.custom_outcome_visual ? (
+             data.custom_outcome_visual
+           ) : (
+             <VisualBlock contained={data.contained_visuals?.includes('visual_outcome')} src={data.visual_outcome} alt={data.alt_outcome || `${data.name} outcome visual`} className="mb-10" />
+           )}
            
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-             <div>
-                <h3 className="mb-6 font-semibold text-[20px]">{data.outcome.improvedLabel || "What improved"}</h3>
-                <ul className="space-y-4">
-                  {data.outcome.improved?.map((item: any, i: number) => (
-                   <li key={i} className="flex items-start gap-4">
-                     <span className="text-brand-accent mt-1">✓</span>
-                     <span className="text-[16px] leading-[24px] text-brand-text/80">{item}</span>
-                   </li>
-                 ))}
-               </ul>
+           {data.outcome.improved && data.outcome.improved.length > 0 ? (
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+               <div>
+                  <h3 className="mb-6 font-semibold text-[20px]">{data.outcome.improvedLabel || "What improved"}</h3>
+                  <ul className="space-y-4">
+                    {data.outcome.improved.map((item, i) => (
+                     <li key={i} className="flex items-start gap-4">
+                       <span aria-hidden="true" className="text-brand-accent-dark mt-1">✓</span>
+                       <span className="text-[16px] leading-[24px] text-brand-text/80">{item}</span>
+                     </li>
+                   ))}
+                 </ul>
+               </div>
+               <div>
+                  <h3 className="mb-6 font-semibold text-[20px]">{data.outcome.challengingLabel || "What remained challenging"}</h3>
+                  <ul className="space-y-4">
+                    {data.outcome.challenging?.map((item, i) => (
+                     <li key={i} className="flex items-start gap-4">
+                       <span aria-hidden="true" className="text-brand-text/50 mt-1 text-[12px]">◆</span>
+                       <span className="text-[16px] leading-[24px] text-brand-text/80">{item}</span>
+                     </li>
+                   ))}
+                 </ul>
+               </div>
              </div>
-             <div>
-                <h3 className="mb-6 font-semibold text-[20px]">{data.outcome.challengingLabel || "What remained challenging"}</h3>
-                <ul className="space-y-4">
-                  {data.outcome.challenging?.map((item: any, i: number) => (
-                   <li key={i} className="flex items-start gap-4">
-                     <span className="text-brand-text/30 mt-1 text-[12px]">◆</span>
-                     <span className="text-[16px] leading-[24px] text-brand-text/80">{item}</span>
-                   </li>
-                 ))}
-               </ul>
+           ) : (
+             <div className="flex flex-col gap-12">
+               {data.outcome.challenging && data.outcome.challenging.length > 0 && (
+                 <div>
+                   <h3 className="mb-6 font-semibold text-[20px]">{data.outcome.challengingLabel || "What remained challenging"}</h3>
+                   <ul className="space-y-4">
+                     {data.outcome.challenging.map((item, i) => (
+                       <li key={i} className="flex items-start gap-4">
+                         <span aria-hidden="true" className="text-brand-text/50 mt-1 text-[12px]">◆</span>
+                         <span className="text-[16px] leading-[24px] text-brand-text/80">{item}</span>
+                       </li>
+                     ))}
+                   </ul>
+                 </div>
+               )}
+
+               {data.outcome.nextSteps && data.outcome.nextSteps.length > 0 && (
+                 <div>
+                   <h3 className="mb-4 font-semibold text-[20px]">{data.outcome.nextStepsLabel || "What I'd Do Next"}</h3>
+                   {data.outcome.nextStepsIntro && (
+                     <p className="text-[16px] leading-[24px] text-brand-text/80 mb-4">
+                       {data.outcome.nextStepsIntro}
+                     </p>
+                   )}
+                   <ul className="list-outside list-disc pl-6 space-y-3 text-[16px] leading-[24px] text-brand-text/80">
+                     {data.outcome.nextSteps.map((item, i) => (
+                       <li key={i}>{item}</li>
+                     ))}
+                   </ul>
+                 </div>
+               )}
              </div>
-           </div>
+           )}
         </section>
 
 
@@ -761,8 +1158,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {/* Back to Home CTA */}
       <section className="w-full pt-16 text-center">
-         <Link href="/#work" className="inline-flex items-center gap-2 text-brand-text/60 hover:text-brand-accent transition-colors font-medium">
-            <span className="transition-transform group-hover:-translate-x-1">←</span> Back to all work
+         <Link href="/#work" className="group inline-flex items-center gap-2 px-2 py-1 rounded text-brand-text/70 hover:text-brand-accent-dark transition-colors font-medium">
+            <span aria-hidden="true" className="transition-transform motion-safe:group-hover:-translate-x-1">←</span> Back to all work
          </Link>
       </section>
     </main>

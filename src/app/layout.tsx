@@ -50,8 +50,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="motion-safe:scroll-smooth">
       <body className="antialiased min-h-screen pt-[88px]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-6 focus:z-[100] focus:px-5 focus:py-2.5 focus:rounded-full focus:bg-brand-accent focus:text-brand-text focus:font-semibold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-accent-dark focus:ring-offset-2 focus:ring-offset-brand-bg"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

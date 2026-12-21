@@ -5,16 +5,16 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 
 export default function AboutPage() {
   return (
-    <main className="flex flex-col">
+    <main id="main-content" className="flex flex-col">
       <section className="relative px-6 md:px-12 pt-32 pb-24 max-w-6xl mx-auto w-full flex flex-col justify-start">
         {/* Content Section */}
         <div className="flex flex-col max-w-3xl w-full">
             
             {/* Intro section */}
-            <h2 className="mb-6 text-2xl md:text-[32px] font-semibold text-brand-text">
+            <h1 className="mb-6 text-[24px] leading-[32px] md:text-[32px] md:leading-[40px] tracking-normal font-semibold text-brand-text">
               <span className="block md:inline">Designing for Results. </span>
               <span className="block md:inline">Eliminating Friction.</span>
-            </h2>
+            </h1>
             <p className="mb-12 text-[18px] leading-[28px] text-brand-text font-medium">
               Whether it’s a consumer mobile app or a complex AI workflow, my goal is the same: I remove the friction between a user’s intention and their end goal.
             </p>
@@ -59,7 +59,7 @@ export default function AboutPage() {
               <Button href="/#work">Case Studies</Button>
               <div className="flex flex-col items-start">
                 <CopyEmail />
-                <p className="text-brand-text/50 font-medium text-[13px] mt-2">
+                <p className="text-brand-text/65 font-medium text-[13px] mt-2">
                   I respond the same day
                 </p>
               </div>
