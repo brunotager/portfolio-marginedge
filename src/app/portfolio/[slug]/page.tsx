@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { VisualBlock } from "@/components/ui/VisualBlock";
 import { CometRevenueChart } from "@/components/ui/CometRevenueChart";
+import { AgentBehaviorSpecCard } from "@/components/ui/AgentBehaviorSpecCard";
 
 interface CaseStudyData {
   name: string;
@@ -66,7 +67,7 @@ interface CaseStudyData {
     list?: ReactNode[];
   };
   decisionsIntro?: string;
-  decisions?: { feature: string; rationale: string }[];
+  decisions?: { feature: string; rationale: string; visual?: ReactNode }[];
   decisionsConclusion?: string;
   outcome: {
     metrics?: { value: string; label: string }[];
@@ -96,9 +97,9 @@ const CASE_STUDY_META: Record<string, { title: string; description: string }> = 
       "How I rebuilt a high-volume restaurant's POS, KDS, and online ordering operations to drive $554K+ in commission-free direct online sales and automate 90.6% of off-premise revenue.",
   },
   codiris: {
-    title: "Codiris: Systems Architecture | Bruno Tager",
+    title: "Codiris: Agentic UX | Bruno Tager",
     description:
-      "How I scaled a 0-to-1 AI product by identifying a systemic industry problem and using data-driven research to iterate from v1 to v2.",
+      "Designing an agentic workspace where teams build software with AI—shipped to 200 beta users with staged checkpoints, strict harnesses, and a non-linear v2 workspace.",
   },
   "fit-and-fun": {
     title: "Fit & Fun: Behavioral Design | Bruno Tager",
@@ -297,30 +298,24 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
   },
   "codiris": {
     name: "Codiris",
+    decisionsBeforeIteration: true,
     visual_problem: "/images/codiris-visual-1.jpg",
     alt_problem: "Editorial illustration of an overwhelmed software team surrounded by tangled cables, flying sticky notes, and critical test-failure alerts",
-    visual_iteration: "/images/codiris-visual-2.gif",
-    alt_iteration: "Animated comparison showing Codiris transforming from a rigid vertical sidebar of sequential phases into a flexible workspace",
-    visual_decisions_bottom: "/images/codiris-visual-3.mp4",
-    alt_decisions_bottom: "Screen recording of the Codiris workspace showing persistent AI chat reasoning alongside active planning tabs",
-    visual_outcome: "/images/codiris-visual-4.mp4",
-    alt_outcome: "Before-and-after screen recording comparing v1 linear sidebar phase switching with v2 instant horizontal tab switching in Codiris",
-    subhead: "Systems Architecture",
-    subtitle: "Restoring the Product Development Lifecycle",
+    subhead: "Agentic UX",
+    subtitle: "Designing an agentic workspace where teams build software with AI",
     problem: {
       paragraphs: [
-        "Product teams aren’t just under pressure. They are operating inside companies struggling to keep pace with constant change. While expectations for speed are rising, team structures are shrinking. When teams fail to adapt, the result is more than a missed deadline. It is human layoffs.",
-        "Inside this high-stakes environment, the product development process is broken. Instead of a cohesive flow, the system is defined by high-friction gaps:"
+        "Product teams are expected to ship faster with smaller headcounts, yet most AI coding tools trap builders in infinite iteration loops and wasted credits. Jumping straight from a rough prompt to generated code breaks down fast:"
       ],
       list: [
-        <><strong className="font-semibold text-brand-text">Ideas</strong> live in scattered, disconnected tools.</>,
-        <><strong className="font-semibold text-brand-text">Research</strong> is skipped or ignored because it is seen as a barrier to moving fast.</>,
-        <><strong className="font-semibold text-brand-text">Designers</strong> spend more time explaining and justifying than actually building.</>,
-        <><strong className="font-semibold text-brand-text">PMs</strong> lose visibility and inevitably become bottlenecks.</>,
-        <><strong className="font-semibold text-brand-text">Engineers</strong> are stuck cleaning up low-quality, hallucinated AI output.</>
+        "Ideas, research, and specs live in scattered tools, so AI starts building with little to no context",
+        "Research gets skipped when stakeholders and PMs push for speed over validation",
+        "Designers spend more time creating slide decks and artifacts to justify their work than designing products for users",
+        "PMs lose visibility across phases and become bottlenecks",
+        "Engineers get stuck debugging hallucinated code that missed basic product requirements"
       ],
       conclusion: [
-        <>Everyone claims to be busy, yet very little actually moves. Codiris was built to strip away that friction and bring <strong className="font-semibold text-brand-text">performance</strong> back to the center of product development.</>
+        "Codiris was built as a shared workspace where product teams and AI agents work together to ship products people actually use and love."
       ]
     },
     context: {
@@ -328,100 +323,104 @@ const CASE_STUDIES: Record<string, CaseStudyData> = {
         { label: "Role", value: "Product Designer & Co-Founder" },
         { label: "Context", value: <>0→1 Early-Stage<br />Startup</> },
         { label: "Platform", value: "Desktop Web Application" },
-        { label: "Key Focus", value: "Systems Architecture & AI Workflows" }
+        { label: "Key Focus", value: "AI Workflows & Interaction Design" }
       ],
-      constraintsPrompt: "Product Goals:",
-      constraints: [
-        "Design for high-efficiency product teams rather than solo builders.",
-        "Build a system to support the creative product development process.",
-        "Enable collaboration and permissions.",
-        "Validate every design decision against its impact on speed and user goals."
-      ]
+      constraintsPrompt: <>On a four-person founding team (our CEO/PM, two engineers, and me as the sole designer), I owned the end-to-end UX, wrote the behavioral system prompts for our specialized AI agents, and worked directly with engineering on every deployment.<br /><br />We shipped v1 to 200 beta users, used their feedback to design a more flexible v2, and built working prototypes before a company pivot in early 2026.</>,
+      constraints: []
     },
     insight: {
-      prompt: "What we heard from users was consistent:",
+      prompt: "Watching 200 beta users build in v1 surfaced three clear friction points:",
       list: [
-        "They lost momentum between steps",
-        "They had to re-explain decisions constantly",
-        "They forgot why earlier choices were made",
-        "Progress felt like it reset whenever they switched phases"
+        "Processing took too long, and users trying to switch phases accidentally stopped the agent mid-work",
+        "Users ignored the left sidebar to navigate between development phases",
+        "Switching phases felt like a reset, forcing users to re-explain earlier decisions to the AI"
       ],
       conclusion: [
-        "What they were describing wasn’t a missing feature, it was a continuity gap.",
-        <><strong className="font-semibold text-brand-text">That insight became the foundation of Codiris.</strong></>
+        "The missing piece was continuity. Users needed a system that carried project context forward automatically while giving them clear control over when an agent ran and when they stepped in."
       ]
     },
     bet: {
       paragraphs: [
-        "The solution isn't another tool. It's an integrated Product Development Environment (PDE).",
-        <span key="bet-span" className="text-brand-text/80 font-normal">The team and I bet that by maintaining context through the iteration process, we could eliminate the friction between development phases and prevent expensive hallucinations.</span>
-      ]
-    },
-    iteration: {
-      paragraphs: [
-        "Early versions of Codiris focused on structured phases and guided workflows. While this provided initial clarity, I found that it introduced unnecessary friction for high-efficiency product teams. I learned that too much structure actively blocks the creative product development process."
-      ],
-      prompt: "",
-      list: [
-        <><strong className="font-semibold text-brand-text">Structure vs. Momentum:</strong> Forced sequences helped with onboarding but became a barrier to long-term speed.</>,
-        <><strong className="font-semibold text-brand-text">The Non-Linear Reality:</strong> Real-world building does not happen in a straight line; rigid steps constrained natural team behaviors.</>,
-        <><strong className="font-semibold text-brand-text">Support vs. Control:</strong> Teams did not want a tool that dictated their work. They wanted an environment that supported their unique rhythm.</>
-      ],
-      conclusion: [
-        "This feedback shifted the product away from enforcing a linear methodology and toward building an adaptable system that prioritizes efficiency and user decisions."
-      ]
-    },
-    shift: {
-      paragraphs: [
-        "The transition to v2 was not about adding more features. It was a fundamental change in how I approached system behavior. By watching how teams actually interacted with Codiris, I realized that the primary friction was not what they could do, but how they moved between phases.",
-        "I saw that users needed to jump between research, planning, design, and building instantly. This observation led me to replace the step-by-step flow with a tab-based architecture. This shift transformed Codiris from a sequence of pages into a non-linear environment. It allowed users to maintain multiple workstreams simultaneously, ensuring that they never had to choose between focus and context. It was no longer about following a path; it was about providing a workspace that matched the way builders actually think."
+        <span key="codiris-bet" className="text-brand-text/80 font-normal">I designed Codiris as an integrated Product Development Environment (PDE) where specialized AI agents handle research, planning, design systems, and code generation in sequence, pausing at clear human checkpoints before moving to the next phase.</span>
       ],
       list: []
     },
-    decisionsIntro: "Each of these decisions was made to reinforce continuity over friction. I prioritized flow and momentum at every level of the interface.",
+    decisionsIntro: "Each decision balanced agent autonomy with human control so teams could inspect, edit, or reverse AI work without losing momentum.",
     decisions: [
       {
-        feature: "Expandable phase tabs over hard navigation",
-        rationale: "I enabled users to move fluidly across the iteration process without losing context or triggering mental resets."
+        feature: "Staged agent autonomy with clear sign-off gates",
+        rationale: "Each phase agent (Brainstorm, Research, Design, Branding, and Build) generated structured outputs, accepted edits in chat, and waited for an explicit handoff button above the chat (Go to Research, Skip to Build, Go to Design) before passing context forward.",
+        visual: (
+          <VisualBlock
+            src="/images/codiris-market-research.png"
+            alt="Codiris Smart Inventory Market Research screen showing structured executive summary, industry breakdown, problem and opportunity framing, and market size projections beside the AI chat panel pausing at explicit No, Skip and Start User Research handoff buttons"
+            className="mt-4"
+          />
+        ),
       },
       {
-        feature: "Chat as a persistent system brain",
-        rationale: "Strategic decisions, reasoning, and next steps remained visible within the workspace instead of being buried in a disconnected history."
+        feature: "Strict agent harnesses and voice rules over black-box prompts",
+        rationale: "Working directly with engineering, I authored the behavioral specs and system prompts for our agents to control tool access, scope, and failure states. Strict JSON handoff contracts prevented downstream agents from inventing unvalidated features or fake revenue numbers, while our voice-first User Interview Agent defined natural spoken pacing, mirrored captions, instant interruption handling, and ethical guardrails.",
+        visual: <AgentBehaviorSpecCard className="mt-4" />,
       },
       {
-        feature: "Productive waiting over idle loading",
-        rationale: "I transformed agent latency into active planning time, ensuring that technical processing never resulted in dead time for the user."
+        feature: "Clickable chat checkpoints for instant recovery",
+        rationale: "When an agent misunderstood a prompt or headed in the wrong direction, users could click any earlier chat bubble to roll the workspace back to that exact state without losing the rest of their project."
       },
       {
-        feature: "Task-based design planning",
-        rationale: "I replaced abstract page selection with concrete, editable implementation plans that bridged the gap between design and building."
+        feature: "Background execution and flexible tabs over ignored sidebars (v2 upgrade)",
+        rationale: "In v1, beta users skipped the six-step sidebar, and switching views during long runs killed the agent mid-work. For v2, I moved navigation into horizontal workspace tabs with background execution so users could review agent-generated tasks and browse phases while builds updated live.",
+        visual: (
+          <VisualBlock
+            src="/images/codiris-visual-3.mp4"
+            alt="Screen recording showing a prompt sent to the Codiris agent, background processing, and browsing agent-created tasks and build tabs while it loads"
+            className="mt-4"
+          />
+        ),
       },
       {
-        feature: "Embedded help over external documentation",
-        rationale: "By embedding Iris directly into the workspace, I ensured that questions were answered exactly where the work happened, not in separate tools."
+        feature: "In-workspace help over external documentation",
+        rationale: "I added Iris as a lightweight help widget directly inside the workspace so users could get quick answers on how to use Codiris without leaving their active flow to read docs."
       }
     ],
     decisionsConclusion: "",
-    outcome: {
-      intro: "Codiris moved from a rigid prototype into a functional environment for active iteration. By shifting to a tab-based PDE, I transformed the product from a series of disconnected steps into a unified system for building.",
-      improvedLabel: "Performance Gains",
-      improved: [
-        <><strong className="font-semibold text-brand-text">Zero Context Loss.</strong> Users moved between phases without resets.</>,
-        <><strong className="font-semibold text-brand-text">Cross-Role Alignment.</strong> Direct visibility for PMs and Designers.</>,
-        <><strong className="font-semibold text-brand-text">High-Environment Retention.</strong> Sustained engagement within the tool.</>
+    iteration: {
+      paragraphs: [
+        "Codiris v1 launched with a linear six-step sidebar (Brainstorm, Research, Design, Build, Test, Deploy). That structure gave first-time users clear guardrails, then got in their way as soon as real iteration began.",
+        "Watching our 200 beta users showed two big behavior gaps: people rarely touched the sidebar to navigate, and when long agent runs pushed them to click into another phase, the system killed the agent's progress. Real building does not move in a straight line. Teams jump from a live build back to brainstorming, check agent tasks mid-flight, and refine scope as new ideas surface.",
+        "Working directly with our two engineers, I rebuilt the v2 workspace around a horizontal tab bar (Build, Brainstorm, Tasks, Automations, plus a + button to open phases on demand) with background agent execution. Moving from stacked pages to parallel tabs let teams run multiple workstreams without killing active runs or losing context."
       ],
-      challengingLabel: "The Next Optimization",
+      visual_inline: "/images/codiris-visual-2.gif",
+      alt_inline: "Animated comparison showing Codiris transforming the six linear sidebar categories into the flexible v2 horizontal tab workspace",
+      prompt: "",
+      list: [],
+      conclusion: []
+    },
+    outcome: {
+      intro: "Working in a four-person founding team, I took Codiris from concept to a shipped multi-agent v1 tested by 200 beta users, then translated what broke in v1 into the v2 workspace architecture.",
+      fullWidthDetails: [
+        <><strong className="font-semibold text-brand-text">Shipped an end-to-end agentic workflow to 200 beta users.</strong> Partnered with two engineers across every deployment to launch multi-phase agents covering brainstorming, market research, feature planning, branding, and live code generation.</>,
+        <><strong className="font-semibold text-brand-text">Defined repeatable AI behavior patterns and harnesses.</strong> Standardized how agents asked clarifying questions, paused for human sign-off, spoke in voice interviews, handed off strict JSON context, and supported one-click rollback across phases.</>,
+        <><strong className="font-semibold text-brand-text">Architected the v2 non-linear workspace.</strong> Redesigned navigation and background execution based on beta drop-off points so teams could monitor agent work and jump across phases without interrupting active runs.</>
+      ],
+      challengingLabel: "What remained challenging",
       challenging: [
-        <><strong className="font-semibold text-brand-text">Intuitive Onboarding.</strong> Reducing the learning curve for the PDE model.</>,
-        <><strong className="font-semibold text-brand-text">Adaptive Guidance.</strong> Teaching flexibility without overwhelming the user.</>,
-        <><strong className="font-semibold text-brand-text">System Stability.</strong> Stress-testing the architecture for massive data sets.</>
+        "In February 2026, leadership pivoted the company away from a product-led build tool toward foundational research, so v2 was never publicly deployed or tested at scale",
+        "The testing agent remained unfinished at the time of the pivot, leaving the final verification loop before deployment incomplete",
+        "Holding clean, accurate context across long multi-phase builds still required careful prompting and user correction"
+      ],
+      nextStepsLabel: "What I'd Do Next",
+      nextStepsIntro: "If I were designing v3 from scratch, I would focus on three architectural shifts:",
+      nextSteps: [
+        <><strong className="font-semibold text-brand-text">Build around one central orchestrator agent:</strong> Instead of siloed phase agents, put a single orchestrator in the chat that holds complete context from brainstorm, research, planning, and design, dispatching specialized sub-agents behind the scenes so the build agent always starts with full context.</>,
+        <><strong className="font-semibold text-brand-text">Target product designers first:</strong> Rather than building for every role on day one, nail the workflow for product designers, who get the most immediate leverage from turning research and design systems straight into working builds, then expand from there.</>,
+        <><strong className="font-semibold text-brand-text">Add multiplayer mode with proactive cross-role handoffs:</strong> Once single-player agents are reliable, let researchers, PMs, designers, and engineers work in their own phases while the orchestrator flags changes across roles (for example: &ldquo;Research just uncovered X. I updated your respective agent drafts to do Y. Review to approve or edit.&rdquo;).</>
       ]
     },
-
     perspectiveTitle: "How Designing Codiris Shaped My Perspective",
     perspective: {
       paragraphs: [
-        "Products fail when tools break a team’s ability to think creatively. My role is to maximize momentum and provide support exactly where it is needed. When we prioritize user intent over features, the user wins. When the user wins, the product and the business win too. This is the athlete mindset in practice: optimizing the environment so the team can perform at their highest level."
+        "Building Codiris from zero stripped away any illusion that great products happen overnight or go viral on launch day. Everything worth shipping is a step-by-step process that demands care and attention. It also taught me two hard lessons I carry into every product team: building for multiple personas at once multiplies complexity fast, so it is far better to nail one core user first and expand from there. And no matter how smart the AI is, PM, design, and engineering have to stay on the exact same page, or the whole product falls apart."
       ],
       list: []
     }
@@ -889,13 +888,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="text-[16px] leading-[24px] text-brand-text/80 mb-10">{data.decisionsIntro}</p>
         )}
         <div className="grid grid-cols-1 gap-10">
-          {data.decisions?.map((decision: {feature: string, rationale: string}, i: number) => (
-            <div key={i} className="flex gap-6 items-start">
-              <div aria-hidden="true" className="font-bold text-brand-accent-dark shrink-0 text-xl font-mono pt-1">{(i + 1).toString().padStart(2, '0')}</div>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-[20px] font-semibold text-brand-text">{decision.feature}</h3>
-                <p className="text-[16px] leading-[24px] text-brand-text/80">{decision.rationale}</p>
+          {data.decisions?.map((decision, i: number) => (
+            <div key={i} className="flex flex-col gap-2">
+              <div className="flex gap-6 items-start">
+                <div aria-hidden="true" className="font-bold text-brand-accent-dark shrink-0 text-xl font-mono pt-1">{(i + 1).toString().padStart(2, '0')}</div>
+                <div className="flex flex-col gap-2 flex-1 min-w-0">
+                  <h3 className="text-[20px] font-semibold text-brand-text">{decision.feature}</h3>
+                  <p className="text-[16px] leading-[24px] text-brand-text/80">{decision.rationale}</p>
+                </div>
               </div>
+              {decision.visual && <div className="w-full">{decision.visual}</div>}
             </div>
           ))}
         </div>

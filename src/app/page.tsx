@@ -21,8 +21,8 @@ const PORTFOLIO_ITEMS: {
     imageBgColor: "#F7F6F3",
   },
   {
-    title: "Codiris: Systems Architecture",
-    summary: <>Scaled a 0 to 1 AI environment by identifying a systemic industry problem and <strong>using data-driven research</strong> to iterate the product from v1 to v2.</>,
+    title: "Codiris: Agentic UX",
+    summary: <>Designed an <strong>agentic workspace</strong> where teams build software with AI, shipped to 200 beta users with staged checkpoints, strict harnesses, and a non-linear v2.</>,
     href: "/portfolio/codiris",
     imageSrc: "/images/codiris-homepage.png",
     imageBgColor: "transparent",

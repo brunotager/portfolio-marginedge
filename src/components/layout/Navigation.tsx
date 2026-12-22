@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 const PORTFOLIO_ITEMS = [
   { name: "Comet Ping Pong", role: "Operational UX", href: "/portfolio/comet-ping-pong" },
-  { name: "Codiris", role: "Systems Architecture", href: "/portfolio/codiris" },
+  { name: "Codiris", role: "Agentic UX", href: "/portfolio/codiris" },
   { name: "Fit & Fun", role: "Behavioral Design", href: "/portfolio/fit-and-fun" },
   { name: "CycleBot", role: "Driving ROI", href: "/portfolio/cyclebot" },
   { name: "CCTA", role: "High-Trust UX", href: "/portfolio/ccta" },

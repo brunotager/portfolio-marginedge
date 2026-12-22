@@ -74,10 +74,10 @@ Rebuilt a high-volume DC restaurant and concert venue's POS, KDS, and online ord
 
 **URL:** https://portfolio-brunotager.vercel.app/portfolio/comet-ping-pong
 
-### Codiris: Systems Architecture
-*Restoring the Product Development Lifecycle*
+### Codiris: Agentic UX
+*Designing an agentic workspace where teams build software with AI*
 
-Scaled a 0-to-1 AI environment by identifying a systemic industry problem and using data-driven research to iterate the product from v1 to v2. Product teams lose momentum between development phases because context is scattered across disconnected tools. Codiris solved this by building an integrated Product Development Environment (PDE) that maintains full context through the iteration process. Key shift: replaced rigid step-by-step flows with a tab-based architecture that matches how builders actually think.
+Designed an integrated Product Development Environment (PDE) where specialized AI agents handle research, planning, design systems, and code generation with clear human checkpoints, strict JSON handoff contracts, and voice rules. Shipped v1 to 200 beta users on a four-person founding team and architected a non-linear, tab-based v2 workspace with background agent execution.
 
 **URL:** https://portfolio-brunotager.vercel.app/portfolio/codiris
 

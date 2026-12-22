@@ -16,7 +16,7 @@ Bruno Tager is a product designer based in Washington, DC, with 16 years of expe
 ## Case Studies
 
 - Comet Ping Pong — Operational UX: https://portfolio-brunotager.vercel.app/portfolio/comet-ping-pong
-- Codiris — Systems Architecture: https://portfolio-brunotager.vercel.app/portfolio/codiris
+- Codiris — Agentic UX: https://portfolio-brunotager.vercel.app/portfolio/codiris
 - Fit & Fun — Behavioral Design: https://portfolio-brunotager.vercel.app/portfolio/fit-and-fun
 - CycleBot — Driving ROI: https://portfolio-brunotager.vercel.app/portfolio/cyclebot
 - CCTA — High-Trust UX: https://portfolio-brunotager.vercel.app/portfolio/ccta
